@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Mona_Sans, Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import ImageGuard from "@/components/ImageGuard";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+
+const LINKEDIN_PARTNER_ID = "10346948";
 
 const monaSans = Mona_Sans({
   subsets: ["latin"],
@@ -40,6 +44,28 @@ export default function RootLayout({
       >
         <ImageGuard />
         {children}
+        <SpeedInsights />
+        {/* LinkedIn Insight Tag */}
+        <Script id="linkedin-insight-init" strategy="afterInteractive">
+          {`_linkedin_partner_id = "${LINKEDIN_PARTNER_ID}";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+window.lintrk = window.lintrk || function (a, b) { (window.lintrk.q = window.lintrk.q || []).push([a, b]); };`}
+        </Script>
+        <Script
+          id="linkedin-insight"
+          strategy="afterInteractive"
+          src="https://snap.licdn.com/li.lms-analytics/insight.min.js"
+        />
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            alt=""
+            src={`https://px.ads.linkedin.com/collect/?pid=${LINKEDIN_PARTNER_ID}&fmt=gif`}
+          />
+        </noscript>
       </body>
     </html>
   );
