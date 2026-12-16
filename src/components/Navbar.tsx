@@ -50,12 +50,14 @@ function SocialIcons({ className = "" }: { className?: string }) {
    close delay so the cursor can travel down into it. */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [mobileDivisions, setMobileDivisions] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
+  const [complianceMenu, setComplianceMenu] = useState(false);
   const [preview, setPreview] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
   const openRef = useRef(false);
   const closeTimer = useRef<number | null>(null);
+  const complianceTimer = useRef<number | null>(null);
 
   useEffect(() => {
     openRef.current = open;
@@ -81,17 +83,21 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!menu) return;
+    if (!menu && !complianceMenu) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenu(false);
+      if (e.key === "Escape") {
+        setMenu(false);
+        setComplianceMenu(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menu]);
+  }, [menu, complianceMenu]);
 
   const openMenu = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     closeTimer.current = null;
+    setComplianceMenu(false);
     setMenu(true);
   };
   const closeMenuSoon = () => {
@@ -102,6 +108,22 @@ export default function Navbar() {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     closeTimer.current = null;
     setMenu(false);
+  };
+
+  const openCompliance = () => {
+    if (complianceTimer.current) window.clearTimeout(complianceTimer.current);
+    complianceTimer.current = null;
+    setMenu(false);
+    setComplianceMenu(true);
+  };
+  const closeComplianceSoon = () => {
+    if (complianceTimer.current) window.clearTimeout(complianceTimer.current);
+    complianceTimer.current = window.setTimeout(() => setComplianceMenu(false), 140);
+  };
+  const closeComplianceNow = () => {
+    if (complianceTimer.current) window.clearTimeout(complianceTimer.current);
+    complianceTimer.current = null;
+    setComplianceMenu(false);
   };
 
   const current = divisions[preview];
@@ -146,35 +168,85 @@ export default function Navbar() {
             />
           </Link>
 
-          <ul className="hidden items-center gap-5 lg:flex xl:gap-8">
+          <ul className="hidden items-center gap-4 lg:flex xl:gap-7">
             {nav.map((item) =>
               item.children ? (
-                <li
-                  key={item.label}
-                  onMouseEnter={openMenu}
-                  onMouseLeave={closeMenuSoon}
-                  onFocus={openMenu}
-                  onBlur={(e) => {
-                    if (!e.currentTarget.contains(e.relatedTarget as Node)) closeMenuSoon();
-                  }}
-                >
-                  <Link
-                    href={item.href}
-                    aria-expanded={menu}
-                    aria-controls="divisions-menu"
-                    onClick={closeMenuNow}
-                    className="nav-link flex items-center gap-1.5 whitespace-nowrap py-2 text-[14px] font-medium text-ink/80 transition-colors duration-200 hover:text-ink xl:text-[15px]"
-                    data-active={menu ? "true" : undefined}
+                item.href === "/divisions" ? (
+                  <li
+                    key={item.label}
+                    onMouseEnter={openMenu}
+                    onMouseLeave={closeMenuSoon}
+                    onFocus={openMenu}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) closeMenuSoon();
+                    }}
                   >
-                    {item.label}
-                    <svg
-                      viewBox="0 0 10 6"
-                      className={`h-1.5 w-2.5 fill-none stroke-current stroke-[1.5] transition-transform duration-300 ${menu ? "rotate-180" : ""}`}
+                    <Link
+                      href={item.href}
+                      aria-expanded={menu}
+                      aria-controls="divisions-menu"
+                      onClick={closeMenuNow}
+                      className="nav-link flex items-center gap-1.5 whitespace-nowrap py-2 text-[14px] font-medium text-ink/80 transition-colors duration-200 hover:text-ink xl:text-[15px]"
+                      data-active={menu ? "true" : undefined}
                     >
-                      <path d="M1 1l4 4 4-4" />
-                    </svg>
-                  </Link>
-                </li>
+                      {item.label}
+                      <svg
+                        viewBox="0 0 10 6"
+                        className={`h-1.5 w-2.5 fill-none stroke-current stroke-[1.5] transition-transform duration-300 ${menu ? "rotate-180" : ""}`}
+                      >
+                        <path d="M1 1l4 4 4-4" />
+                      </svg>
+                    </Link>
+                  </li>
+                ) : (
+                  <li
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={openCompliance}
+                    onMouseLeave={closeComplianceSoon}
+                    onFocus={openCompliance}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) closeComplianceSoon();
+                    }}
+                  >
+                    <Link
+                      href={item.href}
+                      aria-expanded={complianceMenu}
+                      aria-controls="compliances-menu"
+                      onClick={closeComplianceNow}
+                      className="nav-link flex items-center gap-1.5 whitespace-nowrap py-2 text-[14px] font-medium text-ink/80 transition-colors duration-200 hover:text-ink xl:text-[15px]"
+                      data-active={complianceMenu ? "true" : undefined}
+                    >
+                      {item.label}
+                      <svg
+                        viewBox="0 0 10 6"
+                        className={`h-1.5 w-2.5 fill-none stroke-current stroke-[1.5] transition-transform duration-300 ${complianceMenu ? "rotate-180" : ""}`}
+                      >
+                        <path d="M1 1l4 4 4-4" />
+                      </svg>
+                    </Link>
+                    {complianceMenu && (
+                      <div
+                        id="compliances-menu"
+                        className="absolute left-0 top-full pt-2"
+                      >
+                        <ul className="min-w-[210px] rounded-xl border border-line bg-white p-2 shadow-lg">
+                          {item.children.map((child) => (
+                            <li key={child.label}>
+                              <Link
+                                href={child.href}
+                                onClick={closeComplianceNow}
+                                className="block rounded-lg px-3.5 py-2.5 text-[14px] font-medium text-ink/80 transition-colors hover:bg-soft hover:text-ink"
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </li>
+                )
               ) : (
                 <li key={item.label}>
                   <Link
@@ -329,19 +401,21 @@ export default function Navbar() {
                   <li key={item.label}>
                     <button
                       type="button"
-                      onClick={() => setMobileDivisions(!mobileDivisions)}
-                      aria-expanded={mobileDivisions}
+                      onClick={() =>
+                        setMobileGroup(mobileGroup === item.label ? null : item.label)
+                      }
+                      aria-expanded={mobileGroup === item.label}
                       className="flex w-full items-center justify-between py-3.5 text-[15px] font-semibold text-ink"
                     >
                       {item.label}
                       <svg
                         viewBox="0 0 10 6"
-                        className={`h-1.5 w-2.5 fill-none stroke-current stroke-[1.5] transition-transform duration-300 ${mobileDivisions ? "rotate-180" : ""}`}
+                        className={`h-1.5 w-2.5 fill-none stroke-current stroke-[1.5] transition-transform duration-300 ${mobileGroup === item.label ? "rotate-180" : ""}`}
                       >
                         <path d="M1 1l4 4 4-4" />
                       </svg>
                     </button>
-                    {mobileDivisions && (
+                    {mobileGroup === item.label && (
                       <ul className="mb-2 rounded-xl bg-soft p-2">
                         {item.children.map((child) => (
                           <li key={child.label}>

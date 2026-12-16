@@ -3,7 +3,6 @@ import { Mona_Sans, Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import ImageGuard from "@/components/ImageGuard";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const LINKEDIN_PARTNER_ID = "10346948";
 
@@ -44,7 +43,6 @@ export default function RootLayout({
       >
         <ImageGuard />
         {children}
-        <SpeedInsights />
         {/* LinkedIn Insight Tag */}
         <Script id="linkedin-insight-init" strategy="afterInteractive">
           {`_linkedin_partner_id = "${LINKEDIN_PARTNER_ID}";

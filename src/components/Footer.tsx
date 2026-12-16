@@ -65,6 +65,30 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+              <li>
+                <Link
+                  href="/compliances"
+                  className="text-sm text-white/75 transition-colors duration-200 hover:text-white"
+                >
+                  Compliances
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compliances/annual-returns"
+                  className="text-sm text-white/75 transition-colors duration-200 hover:text-white"
+                >
+                  Annual Returns
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compliances/csr-policy"
+                  className="text-sm text-white/75 transition-colors duration-200 hover:text-white"
+                >
+                  CSR Policy
+                </Link>
+              </li>
             </ul>
           </nav>
 

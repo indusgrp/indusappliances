@@ -34,6 +34,14 @@ export const nav = [
   { label: "Smart Technology", href: "/smart-technology" },
   { label: "Export", href: "/export" },
   { label: "Career", href: "/career" },
+  {
+    label: "Compliances",
+    href: "/compliances",
+    children: [
+      { label: "Annual Returns", href: "/compliances/annual-returns" },
+      { label: "CSR Policy", href: "/compliances/csr-policy" },
+    ],
+  },
   { label: "Contact Us", href: "/contact" },
 ];
 
