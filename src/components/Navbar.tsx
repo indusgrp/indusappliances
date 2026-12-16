@@ -230,16 +230,28 @@ export default function Navbar() {
                         id="compliances-menu"
                         className="absolute left-0 top-full pt-2"
                       >
-                        <ul className="min-w-[210px] rounded-xl border border-line bg-white p-2 shadow-lg">
+                        <ul className="min-w-[220px] rounded-xl border border-line bg-white p-2 shadow-lg">
                           {item.children.map((child) => (
                             <li key={child.label}>
-                              <Link
-                                href={child.href}
-                                onClick={closeComplianceNow}
-                                className="block rounded-lg px-3.5 py-2.5 text-[14px] font-medium text-ink/80 transition-colors hover:bg-soft hover:text-ink"
-                              >
-                                {child.label}
-                              </Link>
+                              {child.disabled ? (
+                                <span
+                                  aria-disabled="true"
+                                  className="flex cursor-not-allowed items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-[14px] font-medium text-muted"
+                                >
+                                  <span>{child.label}</span>
+                                  <span className="text-[11px] uppercase tracking-[0.06em] text-muted/80">
+                                    Soon
+                                  </span>
+                                </span>
+                              ) : (
+                                <Link
+                                  href={child.href}
+                                  onClick={closeComplianceNow}
+                                  className="block rounded-lg px-3.5 py-2.5 text-[14px] font-medium text-ink/80 transition-colors hover:bg-soft hover:text-ink"
+                                >
+                                  {child.label}
+                                </Link>
+                              )}
                             </li>
                           ))}
                         </ul>
@@ -419,13 +431,25 @@ export default function Navbar() {
                       <ul className="mb-2 rounded-xl bg-soft p-2">
                         {item.children.map((child) => (
                           <li key={child.label}>
-                            <Link
-                              href={child.href}
-                              onClick={() => setOpen(false)}
-                              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-body"
-                            >
-                              {child.label}
-                            </Link>
+                            {child.disabled ? (
+                              <span
+                                aria-disabled="true"
+                                className="flex cursor-not-allowed items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted"
+                              >
+                                <span>{child.label}</span>
+                                <span className="text-[11px] uppercase tracking-[0.06em] text-muted/80">
+                                  Soon
+                                </span>
+                              </span>
+                            ) : (
+                              <Link
+                                href={child.href}
+                                onClick={() => setOpen(false)}
+                                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-body"
+                              >
+                                {child.label}
+                              </Link>
+                            )}
                           </li>
                         ))}
                       </ul>

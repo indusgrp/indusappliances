@@ -42,9 +42,12 @@ export default function CompliancesPage() {
                   </p>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href="/compliances/annual-returns" className="btn btn-ghost">
-                    View Annual Returns
-                  </Link>
+                  <span
+                    aria-disabled="true"
+                    className="btn btn-ghost cursor-not-allowed opacity-55"
+                  >
+                    Pending upload
+                  </span>
                 </div>
               </div>
 

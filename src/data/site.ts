@@ -13,7 +13,19 @@ export const contact = {
   office: "A-34 Mangolpuri Industrial Area Phase-2, New Delhi 110034, India",
 };
 
-export const nav = [
+export type NavChild = {
+  label: string;
+  href: string;
+  disabled?: boolean;
+};
+
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: NavChild[];
+};
+
+export const nav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   {
@@ -38,7 +50,7 @@ export const nav = [
     label: "Compliances",
     href: "/compliances",
     children: [
-      { label: "Annual Returns", href: "/compliances/annual-returns" },
+      { label: "Annual Returns", href: "/compliances/annual-returns", disabled: true },
       { label: "CSR Policy", href: "/compliances/csr-policy" },
     ],
   },

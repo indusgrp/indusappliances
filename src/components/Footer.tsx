@@ -74,12 +74,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/compliances/annual-returns"
-                  className="text-sm text-white/75 transition-colors duration-200 hover:text-white"
+                <span
+                  aria-disabled="true"
+                  className="cursor-not-allowed text-sm text-white/40"
                 >
                   Annual Returns
-                </Link>
+                </span>
               </li>
               <li>
                 <Link
